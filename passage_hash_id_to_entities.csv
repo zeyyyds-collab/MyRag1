@@ -1,0 +1,265 @@
+passage-b221baf5f018cc69efeaec1de246bafb,passage-ae7fb475be8e7fa79e67ee1f5fd3a07c,passage-c55129533c84f71f8ecd1d4e343104e2,passage-aea0ae85d37c3a927c9cbcb8ce447df9,passage-40c77bbc42e85f9b492d374b9fda5588,passage-b2c1c60d6c44f0610cc2d7069e86ec26,passage-403a1a59c5b4157687fcf078d9375cee,passage-71a5df13092f5bfb3d38562f57cbf5d6,passage-5b0f080b96de70f1b973aef3be08d9cc,passage-2c6128d5b43bd1b6b3c0981440f5b057,passage-b4477b1c6fcf1625f3629ca0f04f140e,passage-c1638b8e06413c9e13dfbd72abdb725f,passage-3ddb8079a5363baeb1f75041e66b117c,passage-16a78086f9007d029dd65f34c7bdb7b1,passage-3b716c21e712051d597e8365e7fe62f5,passage-be426342d732c438e1c2029ca14f3fec,passage-432f5c1dce84f1f8492c0f80275f8f5a,passage-b2146d8ec87426b0b0260df840616e58,passage-5cac2c0ca80c12e3ffd40eae59ab5196,passage-a8b3de1ce003c140fe72a21c7c7084b7,passage-1b1d1d1aefbd7e4a368c05939110311a,passage-b0d0b57e69a922d3e73e11a348546616,passage-eb97295d36697b46e056eee6c337bada,passage-b6a78fc34a5a2d9ae8a3243784dcb8bb,passage-abcace9d7f73b2e53cae82807b936276,passage-451d659081426061aa27e23202017546,passage-c70a787fbc5585943a20ec90c84f9838,passage-ce16fc3df59284b332f80dd54a94e26d,passage-29480efa56a8cc6f38fd543ba611194b,passage-0b19e31cda7cd8025b33972875050cd3,passage-cbde2179a448faec041d65cff6f644d6,passage-d98827fb415b47e28be425fbd750643b,passage-769c77947aad83e82ef722fa55ec80d4,passage-bc6bf92a09c2a9a2567578b779610f2f,passage-eca4724e44799cb7f27dafd06249602b,passage-af783be6b10afec18390e933357b45a1,passage-550a64cf2d970dd6613b1687aa754b92,passage-41a12c742da0d158e523a5495b76aba1,passage-f91829ca97a7cb543bcfc58e8b2ad182,passage-75c73270b788c6f5f1cfbccd995ea6a8,passage-2b34b7965a340dda11abc1cd3e606522,passage-07723aa13b0ccd6088457e01108240e5,passage-ec8de0c0399c7edcbf6afa098475b0b7,passage-10c770566c533b8f76f371eff2d96696,passage-4af96d6528d7abc6a3af5012df787b02,passage-3bf19aa8065db8bb037c646ffde12c34,passage-c72be47c6b3b33213fd553f0c2d16e05,passage-b00ebd2dafbb53cdd71d474e3be0eec1,passage-1b31d309e48996f80ff91c21eb7fb3f1,passage-5237c1548729886505f58401f235730c,passage-bf79ad70e536976b7675fc5933021555
+Michael Auli Facebook AI,consistent with,Language,states,assign,consistent with,tasks,ELMo,Devlin,Devlin,probability,B,markers,structure,B,behavior,tuning,cross-entropy,pretrained language,epochs,Crawl,English Wikipedia,base model,identical,size,inter-GPU,accuracy,evaluate,accuracy,Accuracy,Devlin,Crawl,evaluate,CNN+ELMo,effectiveness,F1 performance,SST-2,results,ELMo,language,triplet loss,effectiveness,loss types,accuracy,breakdown,score,Devlin,structure,parsing,variations,pascal
+Baevski,understanding,understanding,language,fails,Devlin,con-textualized,task,targets,task,operates,F,Crawl,FFN,base model,dynamically,states,initialize,recognition,Kingma,copies,training,optimization,FFN,rate,GPUs,Linguistic Acceptability,accuracy,official,superior performance,aggregate,training examples,tower models,effectiveness,metrics,pretrained language,RTE,comparison,2O18,pretraining,trains,score,cloze loss,domain,Crawl,newswire-based,individual,individual,recognition,parameter count,Shaoqing
+Luke Zettlemoyer,size,language,words,information,task,representations,language,overlap,language,information,mechanism,individual examples,Position,states,pretrained language,downstream tasks,tasks,states,tasks,dataset,BooksCorpus,Wolf,’s efficiency gain,gradients,interconnected,singlesentence classification,MRPC;Dolan,STS-B,metrics,Phang,downstream task,fine-tuning，where,superior performance,adaptive training,NER,classification,Peters,grid,twotower,left context,language models,center word prediction,Crawl,individual,SST-2,Wikipedia,paragraph,task,work,References
+Seattle,objective,pretraining,training data,words,tasks,language,mechanism,extract,2O18,token,length,training corpora,Input,F,comparison,training,regression tasks,operates,task,2O,Wikipedia,vocabulary，and,faster,ReLU,trains,tasks,Devlin,QQP,SST-2,OpenAI GPT,BERT,task-specific archi-tectures,dev scores,constituency parsing,result,outperforming,stacking,language,individual towers,scaling,scales,individual,pretraining,sentence pairs,data source,consecutive,pretraining,2O18,investigate,QuocV. Le
+"Sergey Edunov\*, Yinhan Liu\*",language,Dai,computes,constituency parsing,2O18,sequence,GPT）,center words,Wikipedia,distribution,information,Bookcorpus,residual connection,softmax,toggled,selfattention block,language,prediction tasks,prediction tasks,pre-processing,data,small model,large-scale models,annealed,NVIDIA,language,natural language,figure,RTE,\%$ larger,task,constituency parsing,CoNLL-2003 Named Entity Recognition,Penn,Recognition,BiLM,L M,Penn,representations,perplexity,textual conclusion,learning signals,benefits,tasks,RTE,sentences,else,pretraining,parameters,machine
+Cloze-driven Pretraining,pretraining,bi-directional,right-to-left context,representation,GLUE,encoder,constituency parsing,transformer encoder,predic-tion task,representation,computes,prepended,{ 1,S3.1,tasks,masking,Re-gression tasks,actual,details,pretraining,2.5B words,operations,Sum,trained,Infiniband,2O18,inference tasks,MRPC,’s performance,RTE,trains,parameters,dev,gains,span-level,benchmark,models,parameters,cloze,bilm loss,function,conjecture,corpora,pretraining,concatenating,experiment,improves,GLUE,success,Lior Wolf
+Self-attention Networks,GLUE,BiLMs,bi-directional transformer,’s performance,RTE,network,）,bi-directional transformer language,sentences,\ldots,representation,pretrain,surrounded,{ W,prediction tasks,model,classes,pretraining,language,datasets,21:BooksCorpus,Auli,reports,accelerated,NCCL2,evaluation benchmark,Microsoft Research,Pearson correlation,gains,al.(2018,technique,update,test F1 scores,benefits,grid,evaluates,methods,layers,compare,model,x-axis,bilm loss,6OOK,GLUE,experiment,BWiki,data,entity,models,Peter Clark
+Research Menlo,data domain,Radford,representations,model’s dual-stream nature,sentences,pretraining,Radford,prediction task,training examples,representations,representations,Crawl examplesare,architectural choices,Keys,task-specific classifier,information,{ 1,lan-guage model,section,Wikipedia,BERT,K types,dynamics,Nesterov's,floating,information,report accuracy,metrics,WNLI,）,sentences,learning rates,linear combination,fine-tune model,minor,boost,gain,encoder,direction,cloze,capacity,left,results,Mutli-sentence,Crawl’s multi-sentence,training examples,performance,sentences,training,word vectors
+WA,capacity,gains,network,contexts,improve,learning,layers,）,dependencies,left-to-right,uneven,Wikipedia,sub-blocks,classes,masking,target,boundary,architectures,{ 1,9B tokens,,experiments,final layer,renormalize,experiments,SST-2,test,GLUE,Matthews,parameters,model,pretrained models,BERTBASE,small,segmented,bilm,{ B A S E,gains,model,direction,TB,right context prediction tasks,models,sentences,gains,crop blocks,sentences,improve,towers,Omer Levy
+CA,bi-directional transformer,loss function,contexts,rationale,Wang,sequence translation task,GPT,differences,Radford,model,direction,12:We,{ R,{ T },fine-tuning,label,Semantic Textual Similarity benchmark(STS-B,information,GLUE,Datasets,,Byte-Pair-Encoding,representation,Loshchilov,model,GLUE,RTE,eXclude Winograd,models,Radford,lan-guage model,task-specific layers,task-specific layers,models,Miscellaneous,spearman correlation coefficient,},learning rates,right context,right context,perplexity,improve,hyper-parameter setings,RTE,News,BooksCorpus,keeping everything,experiments,increasing,analysis platform
+,BERT.We,left-to-right,left-to-right,left-to-right,constituency parsing,modeling,model,model,study,cloze,beginning,Sentences,normalization,{ 1,contextual,pretrained model,classification,entity,cosine curve,experiments,,transformer,keys,embedding,V1OO,reviews,F1,average,Base model,STILTs,Training,problems,models,evaluates,token,CoLA,published,model,models,results,multiple,,end-task performance,end-tasks,improvements,batch,corpora,right tokens,architecture,Frank Hutter
+,gains,model,model,gains,right tokens,effective,pretrain word representations,denoising,exam-ples,direction,Fl-i,S5.1,fixed sinusoidal position,information,information,NER,softmax-normalized,classification,"1e-04,5e-05",En-glish,,configuration,layers,filters,models,Wang,"Brockett,2015）",,evaluated,model,performance,depths,linear projection layer,fine-tuned configuration,Location,cloze-style loss,outperform,parsing encoder,entire left,factor,gains,,training,training examples,data domains,blck,,bi-directional transformer,,2O18
+,model,direction,center word,textual explanation,Radford,Bowman,generative pretraining,predicts,BooksCorpus,blocks,tower,sample boundary,blocks,L$,self-attention block applies,,{ C,token,improve,subsampled,,merge,models,Hutter,DGX-1,experiments,Question Pairs benchmark,,aggregates,CNN base model,paragraphs,ELMo-style,spans,noise,modifications,metric,{ E,parsing model,bilm,harder,loss function,,tokens,accuracygap,lower scores,blocks,,Radford,,EACL
+,cloze,unidirectional,forward,blue blocks,multiple,bilingual,downstream,architecture,model,tower,selfattention,sentences,tower,ablated,classification,,{ R,representations,validation set,web data,,flat softmax,softmax strategy,norm,character,movie,Radford,,CoLA,configurations,improve,task-specific training,fine-tune,fine-tune,embedding,accuracy,BERT,parseval F1,6.3Objective functions,left,real-world downstream performance,,investigate,5O,benchmark,sent,,multiple,,Karthik
+,cloze-style word reconstruction task,work,self-attention,schematic representation,representations,Zhang,Peters,autoencoder,denoising,selfattentional towers,self-attention,News,block,representations,connections,,\in,results,le-O6,Crawl dump,,model,memory,gradient method,25:We,positive,matched,,’s scalability,unidirectional transformer,arbitrary length,predictions,evaluated,structured,layers,synergy,,tuning,two-tower model,bilm,data volumes,,increase,News,evaluates,46:We,,gains,,Thibault Fevry
+,problems,problems,training set,bidirectional dependencies,gains,,models,input,input,care,extra zero state,,\times e,layers,diagram,,\,combination layer,scaling,web,,output vocabulary,comparative overview,K,machines,Warstadt,2OO6,,LARGE,models,,Prediction,structured,parameter set,labeled,comparison,,results,combination,right,GB,,CNN,newswire,CoLA,English Wikipedia,,model,,Wu
+,word,Peters,cloze-style training objective,visual,stack,,downstream tasks,center word,models,sentence,layer,,encoding,center token,improve,,representations,sections,warm,\ S 6,,tower,evaluated,attention layer,torch.distributed package,Matthews,Bar,,models outperform,MRPC,,evaluated,parameter,test F1,model,task,,"finetuning,8E-O3",alternatives,bilm term,bilm,,data,training,data,training,,architecture,,Bernardo Magnini
+,factors,Le,predicting,color coding,improvements,,projection layer,captures,pretrain,tower model,examples,,self-attention,model,red dot-dashed arrows,,dimension,level,parameters,tower model,,Press,K BPE,model,communication,binary task,similarity score,,comparison,BERT,,performance,biLSTM,structured prediction tasks,architecture,result,,Kitaev,train,cloze loss,concludes,,base,effective,14-point accuracy,concatenate,,center word,,words
+,effective,directions,loss,directional,results,,task-specific model,encoding,training,{ 1 },{,,{ e,adaptive softmax,structural change,,bias,sentence,anneal,English Wikipedia,,hyper-parameter,Concat,cosine learning rate schedule,library,negative sentiment,Winograd,,task,CNN,,NER,parameter set,high performance,projection-biLSTM-,semantic,,Constituency,towers,performance,composite,,performance,MRPC,reaches,Examples,,right context,,improve
+,constituency parsing benchmarks,LMs,high likelihood,’s design,pre-training continues,,combination,right context,tailors,N$,towers,,heads,values,figure,,model,layer,tune,news,,input,increase,inputs,BPE,evaluation,sentence,,result,BPE,,,test F1,comparison,Peters,GLUE,,Treebank con-stituency parsing,right-to-left,gradients,increase,,influences,benefit,measures,Wikipedia examples,,results,,Dagan
+,variations,performance,Figure 1,incorrect,next section,,introduces,work,markers,tokens,Bl-1,,R e L U,concatenated,representations,,3d,combination,batch,WMT,,dimension 1024,vocabulary design,O.1,CNN,judge,mismatched,,aggregate,train,,,measuring,baseline,linear projection layer,final column,,embeddings,,,visual,,,STS-B.,accuracy,paragraphs,,pre-training continues,,Deep contextualized
+,Experiments,,,task-specific architectures,cloze-driven training regime,,right language model,downstream tasks,end task data,{,i$,,{ 2,forward,unmasked version,,downstream task,output,cosine schedule,data,,hyper-parameters,output layer processing,models,train,"GLUE;Wang et al.,2018",Multi-Genre Natural Language Inference,,CNN Base model,sentence-pairs,,,fine-tuned variant,task,layer,excels,,Klein,,,left/right context prediction tasks,,,tokens,Crawl,string,,cloze-driven training regime,,neural language modeling
+,predicted,,,understanding,training,,module,components,BERT,towers,,,sub-block,output classifier,labeled,,C$,towers,steps,,,implementation,stem,Model,,grammat-icality,sentence pair,,column,,,,comparison,result,CoNLL,cf,,,,,data,,,examples,structure,QNLI,,training,,ACL
+,analysis,,,’s description,benchmark,,NER,training,tokens,target,,,{ 2 } + b,models,removed,,Classification,task-specific architectures,learning rates,,,Baevski,GPUs,Sutskever,,Corpus,QNLI,,sentence-pair tasks,,,,size,test results,spans,average,,,,,noting,,,CoLA,comparison,lengths,,benchmark,,labeled-data tasks
+,text,,,visual design,effective,,,LSTMs,effect,\dots,,,training,self-attention module,left-to-right,,downstream tasks,learning rate,model,,,models,size,\digamma,,CoLA,NLI,,semantic similarity,,,,baseline,representations,CRF,MCC,,,,,metric,,,data,multi-sentence training examples,tokens,,effective,,Myle
+,performance,,,simulate,pretrained,,,left,next sentence,,,,layer,training,model,,sentence,NER,stop,,,frequent,query formation,Vaswani,,Stanford Sentiment Treebank,QQP,,GLUE,,,,boosts,statistically significant,Entity,configurations,,,,,Crawl,,,table,pretraining,examples,,left,,restarts.arXiv
+,NER,,,right-to-left contextual,left,,,BERT,data,,,,effective,\mathbf,optimize,,tower model,,levels,,,sizes,result,{,,,Cer,,GPT,,,,task,’s structure,evaluated,results,,,,,pretraining,,,,sentence-pair tasks,effect,,predicting,,initialization
+,,,,GLUE,experimental analysis,,,tokens,sources,,,,Vaswani,FFN block,backward,,concatenate,,pretrained model,,,training,CNN Base model,attention heads,,,Corpus,,BERT-LARGE emerges,,,,result,results,1E-O3,task-specific patterns,,,,,GLUE,,,,Wikipedia,single string,,18B tokens,,CoRR
+,,,,contextualized representations,predicting,,,learning signal,sentence-pairs,,,,time-steps,attention module,Figure 2 depicts,,\times 2,,validation,,,BPE code,vocabulary size,attention,,,Spearman correlation coefficient,,state-of-the-art performance,,,,adaptability,caption,Person,holistic view,,,,,average,,,,GLUE,MNLI,,data,,toolkit
+,,,,token,BERT,,,sequence,,,,,{,implement,information flow,,projection,,results,,,fairseq toolkit,total,{ x,,,scc,,average,,,,test,test set,biLSTM,caption,,,,,higher,,,,sentences,train,,performance,,Samuel
+,,,,representations,18B tokens,,,sen-tence,,,,,word-based models,word based,Figure,,projection W2,,projections,,,dimensionality,computational cost,learning rate,,,Semantic Textual Similarity Benchmark(STS-B,,authors,,,,modifications,overfitting,biLSTM-CRF,CoNLL,,,,,balance,,,,content,turns,,cloze-style objective,,multilingual
+,,,,center token,data,,,multi-task,,,,,CNN,{ L,mechanisms,,weights,,factor,,,input models,adaptive,,,,MNLI,,results,,,,dev set,pretrained,learning rate,names,,,,,caption,,,,BWiki,data,,experimental analysis,,Matthias Huck
+,,,,downstream tasks,performance,,,ours,,,,,Sub-blocks,combination,transformer-like,,tokens,,Adam optimizer,,,adap-tive softmax,dimension,,,,Stanford Question Answering,,BERT-LARGE,,,,learning rates,task-specific fine-tuning,Organization,table reports metrics,,,,,dominant,,,,compares,,,,,Ryan Kiros
+,,,,caption,task-specific architectures,,,Melamud,,,,,embeddings,{,downstream,,RC,,{ 2,,,vocabulary,training regime,,,,Paragraph,,caption,,,,ELMOBASE,embeddings,,development sets,,,,,captioned,,,,tasks peaks,,,,,Sennrich
+,,,,blue,NER,,,,,,,,towers,vocabulary,target,,Cer,,training,,,follow,training times,,,,Ra-jpurkar,,inferior,,,,fine-tuned CNN+ELMo. BERTBASE,NLP,,text,,,,,annotations,,,,BooksCorpus,,,,,Mona T. Diab
+,,,,high likelihood,,,,,,,,,{ 1 } ) W,V$,references,,squared error,,seeds,,,CNN,significantly larger,,,,Recognizing Textual Entailment,,foundational model,,,,strategies,performance,,NLP,,,,,NLP,,,,blck,,,,,Press
+,,,,streams,,,,,,,,,\times f },sequence,red dot-dashed lines,,separator token,,task-specific parameters,,,base,K tokens,,,,Dataset,,robust,,,,results,ELMoBASE model,,performance,,,,,performance,,,,sent,,,,,Jian
+,,,,unified,,,,,,,,,Block structure,module,context,,§,,loss,,,BPE,hyper-parameters,,,,Quora,,benefit,,,,ELMo-style,table,,optimal,,,,,gradients,,,,average,,,,,visual object classification
+,,,,text,,,,,,,,,feed-forward module,tar-get token,masked version,,output,,weights,,,output,training duration,,,,,,Spearman correlation,,,,test set,ELMo,,sentiment classification,,,,,pretraining configuration,,,,strategies,,,,,training recurrent
+,,,,textual,,,,,,,,,sub-sequent,BPE,comb,,outputs,,examples,,,embeddings,higher,,,,,,matched/mismatched accuracy,,,,caption,compared,,table,,,,,consistent with,,,,results,,,,,Samuel R.
+,,,,green blocks,,,,,,,,,,towers,training,,Figure 2,,setings,,,data,context,,,,,,BASE,,,,overfitting,prediction tasks,,MNLI-m,,,,,evidence,,,,training tokens,,,,,Joulin
+,,,,states,,,,,,,,,,output,token-level,,sentence-pairs,,task-specific architecture,,,head band,expressiveness,,,,,,Key patterns,,,,gap,fine-tuning,,columns,,,,,Table 5,,,,performance plateaus,,,,,Baevski
+,,,,transformer decoder blocks,,,,,,,,,,attention,attending,,,,structured prediction tasks,,,,Concat” method,,,,,,BPE,,,,best-performing,development,,Section 6.2.1,,,,,cloze-only,,,,large-scale,,,,,models
+,,,,explicit,,,,,,,,,,i$,Named Entity Recognition,,,,epoch,,,,CNN Large model,,,,,,train,,,,benefit,pretrained language model,,trained,,,,,trade-offs,,,,benefit,,,,,Williams
+,,,,language,,,,,,,,,,,caption,,,,output,,,,queries,,,,,,performance,,,,task-specific fine-tuning,scores,,variants,,,,,scaling,,,,natural sentence,,,,,Inigo Lopez-Gazpio
+,,,,contextual,,,,,,,,,,,predictions,,,,target,,,,captioned,,,,,,faster alternatives,,,,Person,appearing,,bidirectional language model,,,,,bidirectional language model,,,,development sets,,,,,sentence
+,,,,green,,,,,,,,,,,awareness,,,,learning rate value,,,,1024-dimensional embedding space,,,,,,optimal,,,,task-specific training enhance,model,,semantic reasoning,,,,,scores,,,,pretraining strategy,,,,,syntax
+,,,,bi-directional transformer,,,,,,,,,,,architectural modification,,,,learning rate,,,,vocabulary,,,,,,table,,,,labeling text,hypothesis,,syntactic tasks,,,,,figure,,,,task-specific performance metrics,,,,,Sutskever
+,,,,figure,,,,,,,,,,,task phase,,,,,,,,BPE Large model,,,,,,competitive,,,,pattern,structural modeling power,,configuration,,,,,center-word prediction,,,,sources,,,,,Method
+,,,,cloze-style training,,,,,,,,,,,tokens,,,,,,,,BPE,,,,,,mcc,,,,embeddings,ELMo-integrated,,cloze,,,,,image,,,,performance,,,,,Image Recognition
+,,,,foundational,,,,,,,,,,,adaptive masking strategy,,,,,,,,train,,,,,,natural language,,,,performance,dev F1 score,,model,,,,,model,,,,optimal,,,,,Mark Neumann
+,,,,model,,,,,,,,,,,directions,,,,,,,,improved,,,,,,Matthews correlation coefficient,,,,optimal,evaluation,,standard language modeling loss,,,,,cloze,,,,block cropping,,,,,Idan Szpektor
+,,,,multi-head self-attention module,,,,,,,,,,,processed,,,,,,,,performance,,,,,,correlation,,,,table,training strategy,,complexity,,,,,compare,,,,columns,,,,,Richard Socher
+,,,,training set,,,,,,,,,,,task design,,,,,,,,feed-forward network,,,,,,BERT-BASE,,,,ELMo,task-specific architecture,,setup,,,,,data volume,,,,influence,,,,,word representations
+,,,,comprehensive,,,,,,,,,,,modification,,,,,,,,table,,,,,,variants,,,,NER,Parsing task,,evaluation,,,,,Average,,,,scaling,,,,,Lopyrev
+,,,,loss,,,,,,,,,,,visual explanation,,,,,,,,scaling,,,,,,parameters,,,,prediction tasks,takeaway,,loss functions,,,,,combined loss,,,,23-word,,,,,Vaswani
+,,,,’s core structure,,,,,,,,,,,’s architecture,,,,,,,,parameters,,,,,,scores,,,,lower test,Table,,average score,,,,,evaluation,,,,scores,,,,,loss framework
+,,,,stacking,,,,,,,,,,,sequence,,,,,,,,training time,,,,,,model,,,,fine-tuning,Large,,takeaway,,,,,loss functions,,,,model,,,,,Mohit Iyyer
+,,,,predicted,,,,,,,,,,,Figure 1,,,,,,,,model,,,,,,claim,,,,matters,parsing,,shift,,,,,source,,,,volume,,,,,rare
+,,,,output,,,,,,,,,,,visual elements,,,,,,,,Training,,,,,,vanilla GPT,,,,maximizing,base model,,diverse,,,,,paper’s discussion,,,,hypothesis,,,,,Stochastic
+,,,,target,,,,,,,,,,,self-referential,,,,,,,,vocabulary strategy,,,,,,speed,,,,development,pretrained language,,task scope,,,,,saturation,,,,downstream performance,,,,,2018.Improving
+,,,,classifier,,,,,,,,,,,output,,,,,,,,computational,,,,,,sensitive,,,,Miscellaneous,small performance,,task-specific strengths,,,,,improves,,,,’s brevity hinders,,,,,Luisa
+,,,,’s goal,,,,,,,,,,,backward states,,,,,,,,efficient,,,,,,’s contextual embeddings,,,,parameters,marginal,,tasks,,,,,bilm loss,,,,ccrawl,,,,,Edouard
+,,,,stream,,,,,,,,,,,performance,,,,,,,,layer,,,,,,comprehensive,,,,no fine-tuning,tasks,,rows,,,,,triplet loss,,,,multi-sentence,,,,,Piotr Bojanowski
+,,,,processing paths,,,,,,,,,,,directional,,,,,,,,Base,,,,,,evaluation,,,,Location,parsing accuracy,,clarifies,,,,,losses,,,,diverse,,,,,Proc.of ICML
+,,,,right to left,,,,,,,,,,,attention,,,,,,,,attention heads,,,,,,variant,,,,model,dev F1,,board,,,,,critical thresholds,,,,isolated,,,,,multi-task benchmark
+,,,,processes,,,,,,,,,,,textual context,,,,,,,,reduced,,,,,,larger models,,,,fine-tuning strategy,parsing performance,,methodology,,,,,marginal,,,,correlation scores,,,,,Martens
+,,,,architecture,,,,,,,,,,,leverage,,,,,,,,’s faster training time,,,,,,tasks,,,,finding,task-specific stacking,,CNN base model,,,,,tasks,,,,dimensions,,,,,stilts
+,,,,center word,,,,,,,,,,,NER,,,,,,,,shift,,,,,,viable,,,,dev F1 score,task-specific fine-tuning enhances,,generalization,,,,,regimes,,,,tasks,,,,,Aidan N. Gomez
+,,,,time,,,,,,,,,,,,,,,,,,,Large,,,,,,OpenAI GPT,,,,evaluation,clarifies,,cloze-style loss function,,,,,empirical,,,,degrade,,,,,Khashayar
+,,,,self-attention,,,,,,,,,,,,,,,,,,,query formation method,,,,,,F1,,,,categories,architecture,,’s primary,,,,,y-axis,,,,data domain,,,,,Clark
+,,,,training,,,,,,,,,,,,,,,,,,,larger models,,,,,,clarifies,,,,training strategy,fair,,architecture,,,,,Figure 3,,,,rows,,,,,Proc.of
+,,,,predictions,,,,,,,,,,,,,,,,,,,transformer-like blocks,,,,,,STILTs,,,,stacking,downstream,,STS-B,,,,,multiple lines,,,,longer,,,,,movies
+,,,,tokens,,,,,,,,,,,,,,,,,,,dimensions,,,,,,generalization,,,,F1 scores,ELMoBASE,,training strategies,,,,,training,,,,preserving,,,,,Michael
+,,,,benchmarks,,,,,,,,,,,,,,,,,,,training characteristics,,,,,,lags,,,,Large,Constituency,,effective,,,,,cloze-only model,,,,domain-specific strengths,,,,,Matthew E Peters
+,,,,directions,,,,,,,,,,,,,,,,,,,architectures,,,,,,architecture,,,,dimensions,margin,,approaches,,,,,larger,,,,CNN base model,,,,,Barry Haddow
+,,,,right-to-left,,,,,,,,,,,,,,,,,,,flat softmax,,,,,,STS-B,,,,practice,test set F1 (test F1)—to,,MRPC,,,,,markers,,,,blocks,,,,,Alexander M Rush.2O16
+,,,,aligning,,,,,,,,,,,,,,,,,,,adaptive softmax,,,,,,training,,,,minor,CNN,,QNLI,,,,,diminishing returns,,,,underperforms,,,,,Armand Joulin，Moustapha Cissé
+,,,,NER,,,,,,,,,,,,,,,,,,,blocks,,,,,,MRPC,,,,dev F1,aligning,,stacked,,,,,bars,,,,STS-B,,,,,acceptability
+,,,,,,,,,,,,,,,,,,,,,,,architecture,,,,,,outperform,,,,secondary,stacked,,QQP,,,,,Common,,,,linguistic structure,,,,,Semi-supervisedsequencelearning
+,,,,,,,,,,,,,,,,,,,,,,,mechanisms,,,,,,QNLI,,,,generalization,NER,,combination,,,,,loss scaling,,,,training,,,,,Gupta
+,,,,,,,,,,,,,,,,,,,,,,,computation,,,,,,efficiency,,,,architecture,,,biLSTM-CRF,,,,,triplet,,,,raw,,,,,Adam
+,,,,,,,,,,,,,,,,,,,,,,,costs,,,,,,BERT,,,,depths,,,CNN,,,,,cloze loss,,,,effective,,,,,GLUE
+,,,,,,,,,,,,,,,,,,,,,,,training,,,,,,measure,,,,test sets,,,base,,,,,includes,,,,MRPC,,,,,reading books.arXiv
+,,,,,,,,,,,,,,,,,,,,,,,effective,,,,,,QQP,,,,fine-tuning task-specific layers,,,potential,,,,,plateau,,,,impact,,,,,languages
+,,,,,,,,,,,,,,,,,,,,,,,larger,,,,,,acc,,,,BERTLARGE,,,NER,,,,,,,,,QNLI,,,,,Yacine
+,,,,,,,,,,,,,,,,,,,,,,,efficiency,,,,,,scc,,,,BERT,,,,,,,,,,,,diminishing returns,,,,,Illia
+,,,,,,,,,,,,,,,,,,,,,,,tokens,,,,,,MNLI,,,,segmenting,,,,,,,,,,,,tokens,,,,,Matt Gardner
+,,,,,,,,,,,,,,,,,,,,,,,model size,,,,,,CNN,,,,biLSTM-CRF,,,,,,,,,,,,Common,,,,,paraphrasing
+,,,,,,,,,,,,,,,,,,,,,,,cost,,,,,,,,,,CNN,,,,,,,,,,,,QQP,,,,,Tomas
+,,,,,,,,,,,,,,,,,,,,,,,days,,,,,,,,,,test scores,,,,,,,,,,,,MNLI,,,,,representations
+,,,,,,,,,,,,,,,,,,,,,,,BPE-based models,,,,,,,,,,Large +,,,,,,,,,,,,,,,,,translation
+,,,,,,,,,,,,,,,,,,,,,,,CNN,,,,,,,,,,Organization,,,,,,,,,,,,,,,,,Lukasz Kaiser
+,,,,,,,,,,,,,,,,,,,,,,,neural language models,,,,,,,,,,,,,,,,,,,,,,,,,,,Potts.2013.Recursive
+,,,,,,,,,,,,,,,,,,,,,,,complexity,,,,,,,,,,,,,,,,,,,,,,,,,,,Jakob
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,gradient
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Razvan Pascanu
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Giampiccolo.2009
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Zhang，Konstantin
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Machine
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,deep models
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Lucia Specia
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,D.Manning
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,teaches
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Hervé
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Percy Liang.2016
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CVPR
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2016.context2vec
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,comprehension
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,WMT18
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sanja Fidler
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,recognizing_textual
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ACL-PASCAL workshop
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Caiming Xiong
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Kitaev
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,George E.Dahl
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Tying word vectors
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Oren
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,sentential paraphrases
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,CoNLL
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,difficulty
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Goldberger
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Learned
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Semantic textual similarity
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Richard
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ICML
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,WMT
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Ofir
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Jimmy Ba
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Xiangyu Zhang
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Samuel R
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Amanpreet Singh，and Sam
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Bill
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Felix Hill
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Residual Learning
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,bidirectional lstm
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,William B.Dolan
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Pranav Rajpurkar
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,S. Zemel
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Prakhar
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,NAACL System
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,{ N g
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,books
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,language-unsupervised/language
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Socher，Alex
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,AndrewM.
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Luke Zettlemoyer
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Pre-training
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,natural language
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,LREC
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,watching
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,language
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,predictive uncertainty
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,auxiliary task
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,gpus
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Ashish
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,sequence modeling
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Danilo
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,textual entailment
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,David Sontag
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Philipp Koehn，and Christof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Kaiming
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,text.arXiv
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Jégou.2O17.Efficient softmax
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Supplementary training
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2016.Neural
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,neural networks
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Alex
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Lan-guage modeling
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Yvette Graham，Barry Haddow
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Optimization．
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Jason Phang
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Llion Jones
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Tim Salimans，and Ilya Sutskever
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,encoders
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,inference
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sam Gross
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,evaluation
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Danilo Giampiccolo
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Eneko Agirre
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Chris
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,generative
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,story-like visual explanations
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,subword units
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,stochastic
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Jacob
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Semeval-2017 task
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,IWP
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Kristina Toutanova.2018
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,output
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Kenton Lee
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Alexandra Birch
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Bowman
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,word classifiers
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Nikita
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Oren Melamud
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,linguistic
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Glickman
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,deep bidirectional transformers
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,neural machine
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Fan
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,NAACL
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Findings
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Amanpreet Singh
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Bradbury
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,semantic compositionality
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Christian Federmann，Mark Fishel
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Ido Dagan
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Wang
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"Ido Dagan,Bill Dolan"
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Proc.of ICLR
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Salakhutdinov
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Jian Sun.2015.Deep
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,arXiv
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Mikolov
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Diederik P.Kingma
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Lisa Ferro
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,self-attentive encoder
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Contextualized word vectors
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Ott
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Daiand
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,embedding
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,approximation
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Radford
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,David Grangier
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Niki Parmar
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Julian Michael
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Sergey
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,deep learning
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Warstadt
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2018.Sentence
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,pre-training
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Bert
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,corpus
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Bentivogli
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Yoshua Bengio
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2018.Corpus
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Lessons
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,NIPS
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,AAAI
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Learning generic context
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Adina
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Scaling
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Constituency
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,sentiment treebank
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,EMNLP
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Hakan Inan
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,McCann
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Alec
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Brockett.20o5.Automatically
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Nikita Nangia
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Michael Auli.2O19.fairseq
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Ilya Loshchilov
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Perelygin，Jean
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,cross-lingual
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,neural language models
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,James
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Samuel R.Bowman
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Jason Chuang
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Raquel Urtasun
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,TAC
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Polosukhin.2017.Attention
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Noam Shazeer
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,SemEval

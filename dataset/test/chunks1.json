@@ -1,0 +1,359 @@
+[
+    {
+        "id": "chunk_0",
+        "type": "text",
+        "caption": "",
+        "content": "# Cloze-driven Pretraining of Self-attention Networks\n\nAlexei Baevski, Sergey Edunov\\*, Yinhan Liu\\*, Luke Zettlemoyer, Michael Auli Facebook AI Research Menlo Park, CA and Seattle, WA",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_1",
+        "type": "text",
+        "caption": "",
+        "content": "# Abstract\n\nWe present a new approach for pretraining a bi-directional transformer model that provides significant performance gains across a variety of language understanding problems. Our model solves a cloze-style word reconstruction task,where each word is ablated and must be predicted given the rest of the text. Experiments demonstrate large performance gains on GLUE and new state of the art results on NER as well as constituency parsing benchmarks, consistent with BERT.We also present a detailed analysis of a number of factors that contribute to effective pretraining, including data domain and size,model capacity,and variations on the cloze objective.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_2",
+        "type": "text",
+        "caption": "",
+        "content": "# 1 Introduction\n\nLanguage model pretraining has recently been shown to provide significant performance gains for a range of challenging language understanding problems (Dai and Le, 2015; Peters et al., 2018;Radford et al.， 2018). However, existing work has either used unidirectional (left-to-right) language models (LMs) (Radford et al., 2018) or bi-directional (both left-to-right and right-to-left) LMs (BiLMs) where each direction is trained with an independent loss function (Peters et al., 2018). In this paper,we show that even larger performance gains are possible by jointly pretraining both directions of a large language-model-inspired self-attention cloze model.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_3",
+        "type": "text",
+        "caption": "",
+        "content": "Our bi-directional transformer architecture predicts every token in the training data (Figure 1). We achieve this by introducing a cloze-style training objective where the model must predict the center word given left-to-right and right-to-left context representations.Our model separately computes both forward and backward states with a masked self-attention architecture, that closely resembles a language model. At the top of the network, the forward and backward states are combined to jointly predict the center word. This approach allows us to consider both contexts when predicting words and to incur loss for every word in the training set, if the model does not assign it high likelihood.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_4",
+        "type": "image",
+        "caption": "Figure 1: Ilustration of the model. $\\mathbf { B l o c k } _ { i }$ is a standard transformer decoder block. Green blocks operate left to right by masking future time-steps and blue blocks operate right to left. At the top, states are combined with a standard multi-head self-attention module whose out-put is fed to a classifier that predicts the center token.",
+        "content": "Figure 1 illustrates the architecture of the bi-directional transformer model described in the text, which employs a cloze-style training objective to predict the center token using both left-to-right and right-to-left contextual information. The model is composed of two parallel streams: a forward stream (green blocks) that processes tokens sequentially from left to right, masking future time steps to simulate a language model, and a backward stream (blue blocks) that processes tokens from right to left, masking past time steps. Each stream consists of standard transformer decoder blocks, denoted as $\\mathbf{Block}_i$, which compute contextual representations for each token. At the top of the architecture, the forward and backward states are combined via a standard multi-head self-attention module, which integrates both directional contexts to produce a unified representation. This combined representation is then fed into a classifier that predicts the center token, enabling the model to assign high likelihood to correct words and incur loss for incorrect predictions across the entire training set. The visual design of the figure clearly distinguishes the two directional processing paths using color coding—green for left-to-right and blue for right-to-left—emphasizing the model’s dual-stream nature. The caption explicitly notes that the final output is fed to a classifier, aligning with the text’s description of the model’s goal to jointly predict the center word using both contexts. This architecture enables the model to capture bidirectional dependencies without requiring explicit masking of the target token during training, as the center token is predicted based on contextualized representations from both directions. The figure serves as a schematic representation of the model’s core structure, complementing the textual explanation of its training objective and the rationale for using masked self-attention in both directions. The visual layout supports the textual claim that the model’s design allows it to incur loss for every word in the training set if the model fails to assign it high likelihood, thereby encouraging comprehensive contextual understanding. The architecture is foundational to the model’s performance gains on GLUE benchmarks, as referenced in the surrounding text, and provides the basis for stacking task-specific architectures on top of its pretrained representations for downstream tasks such as NER and constituency parsing.",
+        "modal_path": "images/4063d4c7fcdc052ac104e9f280fa8f5c81d5f65ff8596c276006c562e4fbe3a4.jpg"
+    },
+    {
+        "id": "chunk_5",
+        "type": "text",
+        "caption": "",
+        "content": "Experiments on the GLUE (Wang et al., 2018) benchmark show strong gains over the state of the art for each task, including a 9.1 point gain on RTE over Radford et al. (2O18). These improvements are consistent with, if slightly behind, BERT (Devlin et al., 2018),which we will discuss in more detail in the next section. We also show that it is possible to stack task-specific architectures for NER and constituency parsing on top of our pretrained representations, and achieve new state-ofthe-art performance levels for both tasks. We also present extensive experimental analysis to better understand these results， showing that （1） having multiple sentences in each training example is crucial for many tasks; (2) pre-training continues to improve performance with up to 18B tokens and would likely continue to improve with more data; and finally (3) our novel cloze-driven training regime is more effective than predicting left and right tokens separately.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_6",
+        "type": "text",
+        "caption": "",
+        "content": "# 2Related work\n\nThere has been much recent work on learning sentence-specific representations for language understanding tasks. McCann et al. (2017) learn con-textualized word representations from a sequence to sequence translation task and uses the representations from the encoder network to improve a variety of language understanding tasks. Subsequent work focused on language modeling pretraining which has been shown to be more effective and which does not require bilingual data (Zhang and Bowman, 2018).",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_7",
+        "type": "text",
+        "caption": "",
+        "content": "Our work was inspired by ELMo (Peters et al., 2018） and the generative pretraining (GPT） approach of Radford et al. (2018). ELMo introduces language models to pretrain word representations for downstream tasks including a novel mechanism to learn a combination of different layers in the language model that is most beneficial to the current task. GPT relies on a left to right language model and an added projection layer for each downstream task without a task-specific model. Our approach mostly follows GPT, though we show that our model also works well with an ELMo module on NER and constituency parsing.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_8",
+        "type": "text",
+        "caption": "",
+        "content": "The BERT model (Devlin et al., 2018） is a transformer encoder model that captures left and right context. There is significant overlap between their work and ours but there are also significant differences: our model is a bi-directional transformer language model that predicts every single token in a sequence. Our model has two unidirectional components encoding either the left or right context and both are combined to predict center words.BERT is also a transformer encoder that has access to the entire input but this choice requires a special training regime. In particular, they multi-task between predicting a subset of masked input tokens, similar to a denoising autoencoder, and a next sentence prediction task. In comparison,we optimize a single loss function that requires the model to predict each token of an in-put sentence given all surrounding tokens. We use all tokens as training targets and therefore extract learning signal from every single token in the sen-tence and not just a subset. Melamud et al. (2016) follow a similar approach to ours by predicting the center word but their architecture is based on LSTMs and we include the center word when we actually fine-tune on downstream tasks.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_9",
+        "type": "text",
+        "caption": "",
+        "content": "BERT tailors pretraining to capture dependencies between sentences via a next sentence predic-tion task as well as by constructing training exam-ples of sentence-pairs with input markers that distinguish between tokens of the two sentences. Our model is trained similarly to a classical language model since we do not adapt the training examples to resemble the end task data and we do not solve a denoising task during training. Finally, BERT as well as Radford et al. (2018) consider only a single data source to pretrain their models, either BooksCorpus (Radford et al., 2018),or BooksCorpus and additional Wikipedia data (Devlin et al., 2O18), whereas our study ablates the effect of various amounts of training data as well as different data sources.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_10",
+        "type": "text",
+        "caption": "",
+        "content": "# 3 Two tower model\n\nOur cloze model represents a probability distribution $p ( t _ { i } | t _ { 1 } , \\dots , t _ { i - 1 } , t _ { i + 1 } , \\dots , t _ { n } )$ for a sentence with $n$ tokens $t _ { 1 } , \\ldots , t _ { n }$ . There are two selfattentional towers each consisting of $N$ stacked blocks: the forward tower operates left-to-right and the backward tower operates in the opposite direction. To predict a token,we combine the representations of the two towers,as described in more detail below, taking care that neither representation contains information about the current target token.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_11",
+        "type": "text",
+        "caption": "",
+        "content": "The forward tower computes the representation $F _ { i } ^ { l }$ for token $i$ at layer $l$ based on the forward representations of the previous layer Fl-i via self-attention; the backward tower computes representation $B _ { i } ^ { l }$ based on information from the opposite direction Bl-1. When examples of uneven length are batched, one of the towers may not have any context at the beginning.We deal with this issue by adding an extra zero state over which the selfattention mechanism can attend.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_12",
+        "type": "text",
+        "caption": "",
+        "content": "We pretrain on individual examples as they occur in the training corpora (S5.1). For News Crawl this is individual sentences while on Wikipedia, Bookcorpus,and Common Crawl examplesare paragraph length. Sentences are prepended and appended with sample boundary markers $< s >$",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_13",
+        "type": "text",
+        "caption": "",
+        "content": "# 3.1 Block structure\n\nThe structure of the blocks follows most of the architectural choices described in Vaswani et al. (2017). Each block consists of two sub-blocks: the first is a multi-head self-attention module with $H = 1 6$ heads for which we mask out any sub-sequent time-steps, depending on if we are dealing with the forward or backward tower. The second sub-block is a feed-forward module (FFN) of the form $R e L U ( W _ { 1 } X + b _ { 1 } ) W _ { 2 } + b _ { 2 }$ where $W _ { 1 } \\in \\mathbb { R } ^ { e \\times f }$ ， $W _ { 1 } \\in \\mathbb { R } ^ { f \\times e }$ . Different to Vaswani et al. (2O17） we apply layer normalization before the self-attention and FFN blocks instead of af-ter, as we find it leads to more effective training. Sub-blocks are surrounded by a residual connection (He et al.， 2015). Position is encoded via fixed sinusoidal position embeddings and we use a character CNN encoding of the input tokens for word-based models (Kim et al., 2016). Input embeddings are shared between the two towers.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_14",
+        "type": "text",
+        "caption": "",
+        "content": "# 3.2Combination of representations\n\nThe forward and backward representations computed by the two towers are combined to predict the ablated word. To combine them we use a self-attention module which is followed by an FFN block (S3.1). The output of the FFN block $f$ is projected by $\\mathbf { W }$ into $V$ classes representing the types in the vocabulary: ${ \\mathbf W } ^ { T } f$ to which a softmax is applied. When the model predicts token $i$ ，the input to the attention module are forward states $F _ { 1 } ^ { L } \\ldots F _ { i - 1 } ^ { L }$ and backward states $B _ { i + 1 } ^ { L } \\ldots B _ { n } ^ { : }$ where $n$ is the length of the sequence and $L$ is the number of layers.We implement this by masking $B _ { \\leq i } ^ { L }$ and $F _ { \\geq i } ^ { L }$ .The attention query for token $i$ is a combination of $F _ { i - 1 } ^ { L }$ and $B _ { i + 1 } ^ { L }$ For the base model we sum the two representations and for the larger models they are concatenated. Keys and values are based on the forward and backward states fed to the attention module. In summary, this module has access to information about the entire input surrounding the current tar-get token. During training, we predict every token in this way. The output of this module is fed to an output classifier which predicts the center token. We use an adaptive softmax for the output classifier (Grave et al.,2O17) for the word based models and regular softmax for the BPE based models.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_15",
+        "type": "image",
+        "caption": "Figure 2: Illustration of fine-tuning for a downstream task.For classification problems,output of the first and last token is fed to a task-specific classifier. Masking for the final combination layer (comb) is removed which results in representations based on all forward and backward states (cf.Figure 1). The red dot-dashed arrows show connections that are masked during training, but unmasked for fine-tuning.",
+        "content": "Figure 2 illustrates the architectural modification applied during fine-tuning of a pretrained language model for downstream classification tasks, contrasting its behavior during training versus fine-tuning. The figure depicts a sequence of tokens processed through a transformer-like architecture, with attention mechanisms operating in both forward (left-to-right) and backward (right-to-left) directions. During training, the final self-attention block applies masking—indicated by red dot-dashed arrows—to prevent the model from attending to the current target token itself, ensuring that predictions are based solely on surrounding context. However, during fine-tuning for tasks such as Named Entity Recognition (NER), where each token must be labeled independently, this masking is disabled, allowing the model to access full contextual information—including the token itself—via the combined forward and backward states. This adjustment enhances performance by enabling the model to leverage self-referential information, which is particularly useful for token-level prediction tasks. The output of the final attention layer, now unmasked, is fed into a task-specific classifier, which may be applied to the output representations of the first and last tokens (as suggested by the caption), depending on the task design. The caption explicitly references “Figure 1” for comparison, implying that Figure 1 likely shows the masked version used during training, while Figure 2 depicts the unmasked version used during fine-tuning. The visual elements include directional arrows representing information flow, with red dot-dashed lines highlighting the masked connections during training that are removed during fine-tuning. The diagram emphasizes the structural change at the final attention layer (labeled “comb”), where masking is toggled off to allow full context access. This modification aligns with the textual context, which explains that during training, the model predicts each token using masked representations from surrounding tokens, while during fine-tuning, the masking is disabled to improve performance on tasks requiring full contextual awareness. The figure thus serves as a visual explanation of the adaptive masking strategy, demonstrating how the model’s architecture is dynamically adjusted based on the task phase—training versus fine-tuning—to optimize performance for downstream applications.",
+        "modal_path": "images/6604105193fa8e7cb70ca31f72c52e19375d60d4f8b0a3e4cb6a8e6f3040303c.jpg"
+    },
+    {
+        "id": "chunk_16",
+        "type": "text",
+        "caption": "",
+        "content": "While all states that contain information about the current target word are masked in the final selfattention block during training,we found it beneficial to disable this masking when fine tuning the pretrained model for downstream tasks. This is especially true for tasks that label each token,such as NER,as this allows the model to access the full context including the token itself.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_17",
+        "type": "text",
+        "caption": "",
+        "content": "# 4Fine-tuning\n\nWe use the following approach to fine-tune the pretrained two tower model to specific downstream tasks (Figure 2). Classification and regression tasks. For sin-gle sentence classification tasks,we consider the language model outputs for the boundary tokens $< \\ s \\ >$ which we add before the start and end of each sentence. The language model outputs are the representations $f$ just before the final softmax layer (§3.2). The outputs are of dimension $d = 1 0 2 4$ and we concatenate them to project to the number of classes $C$ in the downstream task with $W _ { 1 } \\in \\mathbb { R } ^ { C \\times 2 d }$ (Radford et al., 2018); we add a bias term $b \\in \\mathbb { R } ^ { C }$ and initialize all weights as well as the bias to zero. The output of the projection is softmax-normalized and the model is optimized with cross-entropy for classification tasks. Re-gression tasks such as the Semantic Textual Similarity benchmark(STS-B; Cer et al., 2017） use $C = 1$ and are trained with mean squared error. For tasks involving sentence-pairs, we concatenate them and add a new separator token $< s e p >$ between them. We add the output of this token to the final projection W2 ∈ RC×3d.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_18",
+        "type": "text",
+        "caption": "",
+        "content": "Structured prediction tasks. For named entity recognition and parsing we use task-specific architectures which we fine-tune together with the lan-guage model but with different learning rate. The architectures are detailed in the respective results sections. The input to the architectures are the output representations of the pretrained language model. No Masking. For fine-tuning,we found it beneficial to remove masking of the current token in the final layer that pools the output of the two towers. This is different than in the actual pretraining. It is important to have access to information about the token to be classified for token level classification tasks such as NER but we also found this to perform better for sentence classification tasks. In practice, we completely disable masking in the combination layer so that it operates over all forward and backward states.However, dis-abling masking below the combination layer does not perform well.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_19",
+        "type": "text",
+        "caption": "",
+        "content": "Optimization. During fine-tuning we use larger learning rates for the new parameters, that is $W _ { 1 }$ $W _ { 2 }$ ， $b$ or the task-specific architecture,compared to the pretrained model. For GLUE tasks, we do so by simply scaling the output of the language model before the $W _ { 1 }$ and $W _ { 2 }$ projections by a factor of 16. For structured prediction tasks, we explicitly use different learning rates for the pretrained model and the task-specific parameters. We fine tune with the Adam optimizer (Kingma and Ba,2015).For GLUE tasks，we disable dropout in the language model and add O.1 dropout between language model output and the final out-put projection; for structured prediction tasks, we use O.3 at all levels (within the pretrained model, within the task-specific architecture,and on the weights connecting them). In all setings, we use a batch size of 16 examples.We use a cosine schedule to linearly warm up the learning rate from le-07 to the target value over the first $10 \\%$ of training steps,and then anneal the learning rate to le-O6, following the cosine curve for the remaining steps. For GLUE tasks, we tuned the learning rate for each task and chose the best value over three settings: 1e-04,5e-05 and 3e-05.For structured prediction tasks, we tuned on the pairs of learning rate,see the results section for details.For GLUE tasks,we train three seeds for each learning rate value for three epochs and choose the model after each epoch that performs best on the validation set. For structured prediction tasks, we train for up to 25 epochs and stop if the validation loss does not improve over the previous epoch.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_20",
+        "type": "text",
+        "caption": "",
+        "content": "# 5Experimental setup\n\n\n\n# 5.1 Datasets for pretraining\n\nWe train the two tower model on several datasets. Common Crawl. We consider various subsets of Common Crawl which is web data. We follow the same pre-processing as Grave et al. (2018) which is based on the May 2017 Common Crawl dump.This setup add 2O copies of English Wikipedia resulting in about $14 \\%$ of the final dataset to be Wikipedia. We subsample up to 18B tokens.All experiments use Common Crawl subsampled to 9B tokens, except $\\ S 6 . 4$ News Crawl. We use up to 4.5B words of En-glish news web data distributed as part of WMT 2018 (Bojar et al., 2018).",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_21",
+        "type": "text",
+        "caption": "",
+        "content": "BooksCorpus $^ +$ Wikipedia. This is similar to the training data used by BERT which comprises the BooksCorpus (Zhu et al., 2015) of about 800M words plus English Wikipedia data of 2.5B words.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_22",
+        "type": "text",
+        "caption": "",
+        "content": "# 5.2Pretraining hyper-parameters\n\nWe adapt the transformer implementation available in the fairseq toolkit to our two tower architecture (Ott et al., 2O19). For hyper-parameter and optimization choices we mostly follow Baevski and Auli (2018). Our experiments consider three model sizes shown in Table 1: There are two CNN input models in a base and large configuration as well as a Byte-Pair-Encoding based model (BPE; Sennrich et al., 2016). The CNN models have unconstrained input vocabulary，and an output vocabulary limited to 1M most common types for the large model, and 700K most common types for the base model. CNN models use an adap-tive softmax in the output: the head band contains the 60K most frequent types with dimensionality 1024,followed by a 16OK band with dimensionality 256. The remaining types have dimensional-ity 64; there are 480K types for the small model and 78OK for the large model. The BPE model uses a vocabulary of 55K types and we share input and output embeddings in a flat softmax with dimension 1024 (Inan et al., 2016; Press and Wolf, 2017). The BPE vocabulary was constructed by applying 3OK merge operations over the training data, then applying the BPE code to the training data and retaining all types occurring at least three times.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_23",
+        "type": "table",
+        "caption": "Table 1: Hyper-parameters for our models. Parameter count excludes the (adaptive) softmax layer. Train time as measured on 128 Volta GPUs for the CNN models and 64 Volta GPUs for the BPE model.",
+        "content": "Table 1 presents a comparative overview of hyper-parameters and training characteristics for three neural language models: CNN Base, CNN Large, and BPE Large. The table, as captioned, reports parameters excluding the (adaptive) softmax layer, and train time measured on 128 Volta GPUs for CNN models and 64 Volta GPUs for the BPE model — a critical detail for interpreting computational efficiency. The models are evaluated across seven key dimensions: total parameters, number of updates (likely training steps or vocabulary size), number of transformer-like blocks, feed-forward network (FFN) dimension, number of attention heads in the final layer, query formation method in the final layer, and training duration in days.\n\nThe most prominent result is the clear scaling trend: as model size and complexity increase, so do parameters, blocks, and attention heads. The CNN Large model (330M parameters) is significantly larger than CNN Base (177M), with 12 blocks vs. 6, 32 attention heads vs. 12, and a training time of 10 days — nearly double that of CNN Base (6 days). The BPE Large model, despite having the highest parameter count (370M), achieves the fastest training time (4.5 days), suggesting that its architecture or vocabulary design (55K BPE tokens, as mentioned in the context) enables more efficient training despite its size. Notably, BPE Large and CNN Large share identical FFN dimension (4096), attention heads (32), and query formation method (Concat), indicating that the BPE model’s efficiency gain may stem from its vocabulary strategy or training regime.\n\nThe query formation method — “Sum” for CNN Base and “Concat” for the larger models — suggests a shift toward more expressive attention mechanisms in larger models, which may contribute to improved performance. The “Concat” method typically allows for richer representation by combining queries and keys, whereas “Sum” is simpler and less expressive. The fact that only the final layer uses different query formation (while all other layers use 16 attention heads, as per the context) implies a design choice to preserve efficiency in earlier layers while boosting expressiveness in the final layer.\n\nTraining dynamics also reveal important insights: all models use a 1024-dimensional embedding space and 0.1 dropout, but the BPE model’s faster training time (4.5 days) despite its larger size suggests that its vocabulary (55K tokens) and potentially its flat softmax (as opposed to adaptive softmax in CNN models) reduce computational overhead during training. The CNN models, with adaptive softmax (60K+160K+remaining types), likely incur higher memory and computation costs during output layer processing, which may explain their longer training times.\n\nIn conclusion, Table 1 highlights a trade-off between model size, computational cost, and training efficiency. While CNN Large and BPE Large are both large-scale models with similar architectures, BPE Large achieves superior training efficiency, suggesting that vocabulary design and softmax strategy play a crucial role in scaling performance. The CNN Base model, though smaller and faster, is likely less expressive. The table thus supports the conclusion that larger models with adaptive or flat softmax can be effective, but their training cost must be carefully managed — with BPE-based models offering a compelling path to high performance with reduced training time.",
+        "modal_path": "images/1f205496f18fd7260d54474d52823edb7758a339f65319f6b6e5cdfcd67c647d.jpg"
+    },
+    {
+        "id": "chunk_24",
+        "type": "text",
+        "caption": "",
+        "content": "Every setup uses model dimensionaltiy $d \\digamma =$ 1024 with $H = 1 6$ attention heads for all but the final attention layer. Model based on character inputs use character embedding size 128 and we apply six filters of size $1 \\mathrm { x } 1 2 8 , 2 \\mathrm { x } 2 5 6 , 3 \\mathrm { x } 3 8 4 , 4 \\mathrm { x } 5 1 2 .$ 5x512, 6x512 followed by a single highway layer. The models are trained with model and attention dropout rate of O.1 and ReLU dropout rate of 0.05. Different to Vaswani et al. (2O17) we use Nesterov's accelerated gradient method (Sutskever et al.,2013) with a momentum of 0.99 and we renormalize gradients if their norm exceeds 0.1 (Pascanu et al., 2O13). The learning rate is linearly warmed up from $1 0 ^ { - 7 }$ to 1 for 16K steps and then annealed using a cosine learning rate schedule with a single phase to O.OoO1 (Loshchilov and Hutter, 2016).",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_25",
+        "type": "text",
+        "caption": "",
+        "content": "We run experiments on DGX-1 machines with 8 NVIDIA V1OO GPUs and machines are interconnected by Infiniband.We also use the NCCL2 library and the torch.distributed package for inter-GPU communication. We train models with 16- bit floating point precision, following Ott et al. (2018). The BPE model trains much faster than the character CNN models (Table 1).",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_26",
+        "type": "text",
+        "caption": "",
+        "content": "# 6Results\n\n\n\n# 6.1 GLUE\n\nFirst,we conduct experiments on the general language understanding evaluation benchmark (GLUE;Wang et al.,2018) and present a short overview of the tasks.More information can be found in Wang et al. (2O18). There are two singlesentence classification tasks: First, the Corpus of Linguistic Acceptability (CoLA; Warstadt et al., 2018) is a binary task to judge sentence grammat-icality; evaluation is in terms of the Matthews correlation coeffcient (mcc). Second, the Stanford Sentiment Treebank (SST-2； Socher et al., 2013) requires to judge if movie reviews have positive or negative sentiment; evaluation is in terms of accuracy (acc).",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_27",
+        "type": "text",
+        "caption": "",
+        "content": "There are three tasks assessing sentence similarity: The Microsoft Research Paragraph Corpus （MRPC;Dolan and Brockett,2015） and the Quora Question Pairs benchmark (QQP); we evaluate in terms of F1. The Semantic Textual Similarity Benchmark(STS-B; Cer et al.,2017) requires predicting a similarity score between 1 and 5 for a sentence pair; we report the Spearman correlation coefficient (scc). Finally, there are four natural language inference tasks: the Multi-Genre Natural Language Inference (MNLI; Williams et al., 2018), the Stanford Question Answering Dataset (QNLI; Ra-jpurkar et al., 2016), the Recognizing Textual Entailment (RTE; Dagan et al., 2OO6, Bar Haim et al., 2006, Ciampiccolo et al., 2007 Bentivogli et al., 2009). We exclude the Winograd NLI task from our results similar to Radford et al. (2018); Devlin et al. (2018) and report accuracy. For MNLI we report both matched (m) and mismatched (mm) accuracy on test.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_28",
+        "type": "text",
+        "caption": "",
+        "content": "We also report an average over the GLUE metrics. This figure is not comparable to the average on the official GLUE leaderboard since we eXclude Winograd and do not report MRPC accuracy STS-B Pearson correlation as well as QQP accuracy.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_29",
+        "type": "table",
+        "caption": "Table 2: Test results as per the GLUE evaluation server. The average column does not include the WNLI test set mcc $=$ Matthews correlation, acc $=$ Accuracy, scc $=$ Spearman correlation.",
+        "content": "Table 2 presents a comprehensive performance comparison of seven different natural language processing models on the GLUE benchmark suite, evaluated across nine tasks: CoLA (Matthews correlation coefficient, mcc), SST-2 (Accuracy, acc), MRPC (F1), STS-B (Spearman correlation, scc), QQP (F1), MNLI (matched/mismatched accuracy, m/mm), QNLI (acc), and RTE (acc). The average column aggregates scores across these tasks, excluding WNLI as noted in the caption, and the table is sourced from the GLUE evaluation server. The models compared include OpenAI GPT, three variants of the authors’ own CNN and BPE models, GPT adapted for STILTs, and two BERT variants (BASE and LARGE). The caption clarifies that mcc = Matthews correlation, acc = Accuracy, and scc = Spearman correlation, which are standard metrics for each task.\n\nThe most prominent result is BERT-LARGE, which achieves the highest aggregate score of 81.9, outperforming all other models. It also leads in six out of nine tasks, including CoLA (60.5), MRPC (89.3), STS-B (86.5), QQP (72.1), MNLI (86.7/85.9), QNLI (91.1), and RTE (70.1). BERT-BASE also performs strongly with an average of 79.6, showing robust generalization. In contrast, OpenAI GPT, despite being a foundational model, scores only 75.2 on average and lags behind even the CNN Base model in most tasks. Notably, the authors’ CNN Large model (78.6) and BPE Large (78.1) are competitive but slightly inferior to BERT-LARGE, despite having more parameters than the CNN model and being faster to train than BPE. The CNN Base model (77.7) performs nearly as well as STILTs (77.8), but STILTs outperforms it on sentence-pair tasks like MRPC and RTE — a trend also observed with BERT, which surpasses STILTs in those areas. The GPT on STILTs variant, while slightly better than vanilla GPT, still falls short of BERT’s performance.\n\nKey patterns include: (1) BERT’s scalability — larger models (LARGE) consistently outperform smaller ones (BASE) across all metrics; (2) sentence-pair tasks (MRPC, RTE, QQP, MNLI) are particularly sensitive to model architecture, where BERT and STILTs show superior performance; (3) STS-B and QQP, which measure semantic similarity, benefit from BERT’s contextual embeddings; (4) the authors’ CNN models, while not surpassing BERT, demonstrate strong performance and efficiency advantages, especially in training speed. The table also implicitly supports the claim from the preceding text that the authors’ models outperform OpenAI GPT, though they are about 50% larger — a trade-off that may be justified by performance gains. Overall, BERT-LARGE emerges as the optimal model in this comparison, demonstrating state-of-the-art performance across the GLUE suite, while the authors’ CNN and BPE models offer viable, faster alternatives with competitive results.",
+        "modal_path": "images/0a5efae65c6d5444b5b0b7aa9f6d8e83707311aaf457052d88a1b70741787360.jpg"
+    },
+    {
+        "id": "chunk_30",
+        "type": "text",
+        "caption": "",
+        "content": "Table 2 shows results for three configurations of our approach (cf. Table 1). The BPE model has more parameters than the CNN model but does not perform better in aggregate, however, it is faster to train. All our models outperform the unidirectional transformer (OpenAI GPT) of Radford et al.(2018), however,our model is about $50 \\%$ larger than their model. We also show results for STILTs (Phang et al.， 2018） and BERT (Devlin et al.,2018). Our CNN base model performs as well as STILTs in aggregate, however, on some tasks involving sentence-pairs, STILTs performs much better (MRPC,RTE); there is a similar trend for BERT.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_31",
+        "type": "text",
+        "caption": "",
+        "content": "STILTs adds another fine-tuning step on another downstream task which is similar to the final task. The technique is equally applicable to our approach. Training examples for our model are Common Crawl paragraphs of arbitrary length. We expect that tailoring training examples for lan-guage model pretraining to the end tasks to signif-icantly improve performance. For example, BERT trains on exactly two sentences while as we train on entire paragraphs.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_32",
+        "type": "text",
+        "caption": "",
+        "content": "# 6.2Structured Prediction\n\nWe also evaluated performance on two structured predictions tasks, NER and constituency parsing. For both problems,we stacked task-specific archi-tectures from recent work on top of our pretrained two tower models. We evaluate two ways of stacking:(1) ELMo-style,where the pretrained models are not fine-tuned but are linearly combined at different depths,and (2） with fine-tuning，where we set different learning rates for the task-specific layers but otherwise update all of the parameters during the task-specific training.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_33",
+        "type": "table",
+        "caption": "Table 3: CoNLL-2003 Named Entity Recognition results.Test result was evaluated on parameter set with the best dev F1.",
+        "content": "Table 3 presents a comparative evaluation of different model architectures on the CoNLL-2003 Named Entity Recognition (NER) task, measuring performance via development (dev F1) and test set F1 scores. The task involves segmenting and labeling text spans into categories such as Person, Organization, Location, or Miscellaneous, using a biLSTM-CRF architecture with minor modifications (one-layer biLSTM and a linear projection layer between token embeddings and biLSTM). The models are evaluated under two stacking strategies: ELMo-style (no fine-tuning, linear combination at different depths) and fine-tuning (task-specific layers with adjusted learning rates, while updating all parameters). The test results are selected based on the parameter set achieving the best dev F1 score, as noted in the caption.\n\nThe table includes six models: ELMOBASE (baseline ELMo), CNN Large + ELMo (ELMo combined with CNN Large without fine-tuning), CNN Large + fine-tune (same CNN+ELMo but with fine-tuning), BERTBASE, and BERTLARGE. The key comparison dimensions are model architecture and training strategy, with performance measured across dev and test F1 scores. The most prominent result is CNN Large + fine-tune, which achieves the highest dev F1 score of 96.9 and test F1 of 93.5, indicating that fine-tuning the task-specific layers significantly boosts performance over the ELMo-style stacking. BERTLARGE follows closely with 96.6 dev F1 and 92.8 test F1, suggesting that larger BERT models also perform well, though not as strongly as the fine-tuned CNN+ELMo. BERTBASE (96.4 dev F1, 92.4 test F1) and CNN Large + ELMo (96.4 dev F1, 93.2 test F1) show comparable dev performance but slightly lower test scores than the fine-tuned variant, highlighting the benefit of fine-tuning for generalization. ELMOBASE, the baseline, achieves 95.7 dev F1 and 92.2 test F1, confirming that even without task-specific fine-tuning, ELMo provides a strong foundation, but not the optimal one.\n\nThe table reveals a clear trend: fine-tuning task-specific layers yields superior performance compared to ELMo-style stacking, even when using the same underlying architecture (CNN Large). This aligns with the broader finding in structured prediction tasks that parameter updates during task-specific training enhance model adaptability. Additionally, BERTLARGE outperforms BERTBASE, suggesting that model size matters, though the gap is modest. The test scores are consistently lower than dev scores across all models, indicating a typical overfitting pattern on the dev set, which is mitigated by selecting the best-performing parameters based on dev F1 — a standard practice in NER evaluation. Overall, the table underscores that fine-tuning is critical for maximizing performance in structured prediction tasks like NER, and that model architecture (CNN+ELMo vs. BERT) plays a secondary but still significant role. The optimal model for this task is CNN Large + fine-tune, achieving the highest F1 scores on both dev and test sets, validating the effectiveness of the proposed fine-tuning strategy.",
+        "modal_path": "images/c61b458af44b9e2076b47e1d17ba16390809f5ca4cdb466467e829e6768b91bc.jpg"
+    },
+    {
+        "id": "chunk_34",
+        "type": "table",
+        "caption": "Table 4:Penn Treebank Constituency Parsing results. Test result was evaluated on parameter set with the best dev F1.",
+        "content": "Table 4 presents a performance comparison of three different model configurations on the Penn Treebank Constituency Parsing task, as indicated by its original caption. The table evaluates two metrics—development set F1 (dev F1) and test set F1 (test F1)—to assess parsing accuracy across models. The models compared are: ELMoBASE (a baseline pretrained model without task-specific fine-tuning), CNN Large + ELMo (a stacked architecture combining a CNN with ELMo embeddings without fine-tuning), and CNN Large + fine-tune (the same architecture but with task-specific fine-tuning applied). The caption also clarifies that the test results were selected using the parameter set that achieved the best dev F1 score, ensuring a fair and consistent evaluation criterion.\n\nThe most prominent result is the CNN Large + fine-tune model, which achieves the highest scores in both dev F1 (95.5) and test F1 (95.6), outperforming the other two models by a small but consistent margin. This suggests that fine-tuning the task-specific architecture on top of the pretrained language model significantly improves parsing performance, aligning with the broader context of structured prediction tasks discussed earlier. The ELMoBASE model, while strong at 95.2 dev F1 and 95.1 test F1, demonstrates that even without any task-specific stacking or fine-tuning, the pretrained embeddings alone can achieve high performance. The CNN Large + ELMo model, which combines a CNN with ELMo embeddings but without fine-tuning, performs slightly worse than ELMoBASE on dev F1 (95.1 vs. 95.2) but slightly better on test F1 (95.2 vs. 95.1), indicating that the CNN may introduce some noise or overfitting without fine-tuning, or that the test set benefits from the structural modeling power of the CNN.\n\nThe key takeaway is that fine-tuning the task-specific architecture (CNN Large + fine-tune) yields the best performance, reinforcing the effectiveness of the “with fine-tuning” approach mentioned in the preceding text. This is consistent with the broader trend observed in structured prediction tasks such as NER and parsing, where fine-tuning allows the model to adapt its representations to the specific task, even if the pretrained language model is already strong. The small performance gap between models suggests that the gains from fine-tuning are marginal but statistically significant, and that the choice of architecture and training strategy matters more than the base model alone.\n\nIn summary, Table 4 demonstrates that for constituency parsing, fine-tuning the task-specific architecture on top of a pretrained language model (CNN Large + fine-tune) yields the best results, outperforming both the baseline ELMoBASE and the ELMo-integrated CNN without fine-tuning. The results support the hypothesis that task-specific fine-tuning enhances performance in structured prediction tasks, even when the base model is already highly capable. The table’s structure clearly highlights this trend, with the highest scores consistently appearing in the fine-tuned configuration, underscoring the importance of adaptive training in downstream NLP tasks.",
+        "modal_path": "images/a85c687705e0e2faf56690a9fe182fa9b83dfb3064c28a81a8e2e7c6fd7d44d1.jpg"
+    },
+    {
+        "id": "chunk_35",
+        "type": "text",
+        "caption": "",
+        "content": "# 6.2.1Named Entity Recognition\n\nWe evaluated span-level F1 performance on the CoNLL 2003 Named Entity Recognition (NER) task,where spans of text must be segmented and labeled as Person, Organization,Location, or Miscellaneous.We adopted the NER architecture in Peters et al. (2018), a biLSTM-CRF, with two minor modifications: (1) instead of two layers of biL-STM, we only used one, and (2) a linear projection layer was added between the token embedding and biLSTM layer. We did grid search on the pairs of learning rate, and found that projection-biLSTM- CRF with 1E-O3 and pretrained language model with 1E-O5 gave us the best result.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_36",
+        "type": "table",
+        "caption": "Table 5: Different loss functions on the development sets of GLUE (cf.Table 2).Results are based on the CNN base model (Table 1)",
+        "content": "Table 5 presents a comparative evaluation of three different model configurations — “cloze,” “bilm,” and “cloze + bilm” — across nine GLUE benchmark tasks, using the CNN base model architecture (referenced in Table 1). The caption clarifies that these results are based on performance measured on development sets, and the table reports metrics such as MCC (Matthews Correlation Coefficient) for CoLA, accuracy (acc) for SST-2, MRPC, QNLI, RTE, and MNLI-m, F1-score for MRPC, QQP, and STS-B (spearman correlation coefficient for STS-B), and average performance across all tasks. The table’s primary purpose is to assess how different loss functions or training strategies (implied by the model names) affect performance across diverse NLP tasks.\n\nThe rows represent the three model variants: “cloze” (likely referring to a model trained with a cloze-style loss), “bilm” (BiLM, bidirectional language model, possibly trained with a standard language modeling loss), and “cloze + bilm” (a stacked or combined approach). The columns correspond to the GLUE tasks, with the final column showing the average performance across all tasks. The most prominent result is that “cloze” achieves the highest average score (80.9), outperforming “bilm” (79.3) and “cloze + bilm” (80.4). Notably, “cloze” also achieves the best performance on CoLA (55.1 MCC), MRPC (88.3 F1), and STS-B (88.3 scc), indicating strong generalization across semantic and syntactic tasks. The “bilm” model, while slightly behind in average performance, performs competitively on SST-2 (92.4 acc) and QQP (86.1 F1), suggesting it may be more effective for certain classification tasks. The “cloze + bilm” combination, while slightly worse than “cloze” overall, still shows strong performance on several tasks (e.g., 93.2 acc on SST-2), indicating potential synergy between the two approaches.\n\nThe table reveals that the “cloze” model consistently outperforms the others, suggesting that the cloze-style loss function may be more effective for the CNN base architecture in capturing task-specific patterns. The “cloze + bilm” model, despite its name suggesting a combination, does not yield a significant performance boost over “cloze,” implying that the additional complexity may not be beneficial for this particular setup. The results also highlight task-specific strengths: “cloze” excels in semantic reasoning (CoLA, STS-B), while “bilm” performs well on sentiment classification (SST-2). The average performance metric provides a holistic view, confirming that “cloze” is the optimal configuration across the board.\n\nIt is important to note that this table is not directly related to the NER task discussed in the preceding text (Section 6.2.1), which focuses on CoNLL 2003 and uses a biLSTM-CRF architecture. Instead, Table 5 evaluates different loss functions on GLUE tasks using a CNN base model, indicating a shift in methodology and task scope. The caption’s reference to “cf. Table 2” suggests that further context or comparison may be available in another table, but within this table, the key takeaway is that the “cloze” model configuration yields the best overall performance across the GLUE benchmark.",
+        "modal_path": "images/63842f3579b82edd21704a366e275b34557a694352999cc99c91d8f8fc1623a5.jpg"
+    },
+    {
+        "id": "chunk_37",
+        "type": "text",
+        "caption": "",
+        "content": "Table 3 shows the results,with comparison to previous published $\\operatorname { E L M o } _ { B A S E }$ results (Peters et al.,2018) and the BERT models.Both of our stacking methods outperform the previous state of the art, but fine tuning gives the biggest gain.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_38",
+        "type": "text",
+        "caption": "",
+        "content": "# 6.2.2 Constituency Parsing\n\nWe also report parseval F1 for Penn Treebank con-stituency parsing. We adopted the current state-ofthe-art architecture (Kitaev and Klein, 2O18). We again used grid search for learning rates and number of layers in parsing encoder,and used 8E-04 for language model finetuning,8E-O3 for the parsing model parameters, and two layers for encoder. Table 4 shows the results.Here, fine tuning is required to achieve gains over the previous state of the art, which used ELMo embeddings.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_39",
+        "type": "text",
+        "caption": "",
+        "content": "# 6.3Objective functions for pretraining\n\nThe two-tower model is trained to predict the current token given representations of the entire left and right context (cloze). Next we compare this choice to two alternatives: First, Peters et al. (2018) train two language models operating leftto-right and right-to-left to predict the next word for each respective direction. We change the twotower model to predict the next word using the individual towers only and remove the combination module on top of the two towers (bilm); however, we continue to jointly train the two towers.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_40",
+        "type": "text",
+        "caption": "",
+        "content": "Second,we combine the cloze loss with the bilm loss to obtain a triplet loss which trains the model to predict the current word given both left and right context, as well as just right or left context.The latter is much harder than the cloze loss since less context is available and therefore gradients for the bilm loss are much larger: the cloze model achieves perplexity of about 4 while as for the bilm it is 27-30, depending on the direction. This results in the bilm loss dominating the triplet loss and we found that scaling the bilm term by a factor of 0.15 results in better performance.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_41",
+        "type": "image",
+        "caption": "Figure 3: Average GLUE score with different amounts of Common Crawl data for pretraining.",
+        "content": "Figure 3, captioned “Average GLUE score with different amounts of Common Crawl data for pretraining,” presents a performance evaluation of language models as a function of pretraining data volume, specifically using Common Crawl as the source. While the image itself is not visible, the surrounding text provides critical context: the paper discusses combining cloze loss and bidirectional language model (bilm) loss to form a triplet loss for training, noting that the bilm loss—due to its higher perplexity (27–30) and larger gradients—is dominant and requires scaling (by 0.15) to balance with the cloze loss (perplexity ~4). However, the subsequent text in Table 5 (not shown) concludes that combining the two losses does not outperform cloze loss alone, suggesting the left/right context prediction tasks are not sufficiently complementary to center-word prediction. This implies that Figure 3 likely illustrates how model performance on the GLUE benchmark scales with increasing Common Crawl data, possibly under different pretraining regimes (e.g., cloze-only vs. combined loss). The x-axis would represent the amount of Common Crawl data used for pretraining, while the y-axis shows the average GLUE score—a composite metric of performance across multiple NLP tasks. The chart likely contains multiple lines or bars, each corresponding to a different pretraining configuration (e.g., cloze, bilm, or triplet loss), with the cloze-only model potentially showing the highest scores, consistent with the textual conclusion that combining losses does not improve performance. A key trend to expect is that GLUE scores increase with more data, but plateau or show diminishing returns after a certain point, reflecting the saturation of model capacity. If the figure includes markers or annotations, they may highlight critical thresholds (e.g., 100GB, 1TB of data) or indicate where performance gains become marginal. The figure’s purpose is to empirically validate the effectiveness of scaling pretraining data and to inform whether more complex loss functions (like the triplet loss) offer advantages over simpler ones (like cloze loss) in real-world downstream performance. The caption’s reference to “different amounts of Common Crawl data” confirms that the visual data is structured around varying data volumes, and the paper’s discussion of loss scaling and performance trade-offs suggests that the figure may also implicitly compare the effectiveness of different loss functions under those data regimes. In summary, Figure 3 serves as empirical evidence that while more pretraining data generally improves GLUE scores, the choice of loss function (cloze vs. bilm vs. triplet) may not yield additional gains beyond cloze alone, especially when data volume is sufficient.",
+        "modal_path": "images/a01ac51a9d10c482290d0ab34ba9feea386d5ac71f344e1d8343b69edd1565a1.jpg"
+    },
+    {
+        "id": "chunk_42",
+        "type": "text",
+        "caption": "",
+        "content": "Table 5 shows that the cloze loss performs significantly better than the bilm loss and that combining the two loss types does not improve over the cloze loss by itself. We conjecture that individual left and right context prediction tasks are too different from center word prediction and that their learning signals are not complementary enough.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_43",
+        "type": "text",
+        "caption": "",
+        "content": "# 6.4Domain and amount of training data\n\nNext we investigate how much pretraining benefits from larger training corpora and how the domain of the data influences end-task performance. Figure 3 shows that more training data can significantly increase accuracy. We train all models with the exact same hyper-parameter setings on Common Crawl data using the CNN base architecture for 6OOK updates.We train on up to 18B Common Crawl tokens and the results suggest that more training data is likely to further increase performance.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_44",
+        "type": "text",
+        "caption": "",
+        "content": "Table 6 shows a breakdown into individual GLUE tasks. For pretraining on Common Crawl, CoLA and RTE benefit most from additional training data. The same table also shows results for News Crawl which contains newswire data. This data generally performs less well than Common Crawl,even on MRPC which is newswire. A likely reason is that News Crawl examples are individual sentences of 23 words on average which compares to several sentences or 5O words on average for Common Crawl. Mutli-sentence training examples are more effective for end-tasks based on sentence pairs,e.g.， there is a 14 point accuracygap on RTE between News Crawl and Common Crawl with 4.5B tokens.More News Crawl data is most beneficial for CoLA and STS-B.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_45",
+        "type": "table",
+        "caption": "Table 6: Efect of diferent domains and amount of data for pretraining on the on the development sets of GLUH (cf. Table 2). Results are based on the CNN base model (Table 1).",
+        "content": "Table 6 evaluates the impact of different pretraining data domains and amounts on model performance across GLUE benchmark tasks, using a CNN base model (Table 1) and results reported on development sets (cf. Table 2). The table compares performance across six data sources — Common Crawl (ccrawl), News Crawl, BooksCorpus (BWiki - sent and BWiki - blck) — with varying amounts of training tokens (562M to 18,000M), and measures accuracy or correlation scores across 10 GLUE tasks including CoLA, SST-2, MRPC, STS-B, QQP, MNLI, QNLI, and RTE, plus an average score. The key comparison dimensions are training data domain and volume (rows) versus task-specific performance metrics (columns).\n\nThe most prominent results show that Common Crawl consistently outperforms News Crawl across nearly all tasks, with a 14-point accuracy gap on RTE at 4.5B tokens, highlighting the importance of multi-sentence context. News Crawl, composed of short 23-word sentences, yields lower scores — for example, 55.7% on RTE vs. 81.3% on Common Crawl at 18,000M tokens — even on MRPC, which is newswire-based, suggesting that sentence-pair tasks benefit from longer, multi-sentence training examples. In contrast, BooksCorpus (avg. 36 tokens) and Wikipedia (avg. 66 tokens) perform well on QNLI and MNLI but poorly on other tasks, indicating domain-specific strengths. Notably, the “BWiki - blck” strategy — concatenating text into 512-token blocks — underperforms “BWiki - sent” (using raw sentences), suggesting that preserving natural sentence boundaries is critical for performance.\n\nFor Common Crawl, performance plateaus after 9000M tokens, with average scores hovering around 80.9–81.3%, indicating diminishing returns. CoLA and STS-B show the most consistent gains with more data, while RTE and QQP show marginal improvements. News Crawl, despite scaling up to 4500M tokens, only reaches 77.3% on RTE — still 14 points below Common Crawl — reinforcing the hypothesis that short, isolated sentences are less effective for sentence-pair tasks. The average score across all tasks peaks at 81.3% for Common Crawl at 18,000M tokens, making it the optimal pretraining data source overall.\n\nIn summary, the table demonstrates that data domain and structure critically influence downstream performance. Common Crawl’s multi-sentence, diverse content yields the best results across most tasks, while News Crawl’s brevity hinders performance, especially on RTE. BooksCorpus and Wikipedia show promise for specific tasks like QNLI and MNLI but are less universally effective. The experiment also reveals that data preprocessing strategies (e.g., block cropping) can degrade performance if they disrupt natural sentence boundaries. Thus, the optimal pretraining strategy prioritizes large-scale, multi-sentence data like Common Crawl, with careful attention to preserving linguistic structure.",
+        "modal_path": "images/5d86051eca584987c0645f3c4b7e5d2e0c9cbe77736adf4da18fac4aefdba375.jpg"
+    },
+    {
+        "id": "chunk_46",
+        "type": "text",
+        "caption": "",
+        "content": "We also experiment with BooksCorpus (Zhu et al.,2015) as well as English Wikipedia, similar to Devlin et al. (2018). Examples in BooksCorpus are a mix of individual sentences and paragraphs; examples are on average 36 tokens. Wikipedia examples are longer paragraphs of 66 words on average. To reduce the effect of training on examples of different lengths, we adopted the following strategy: we concatenate all training examples into a single string and then crop blocks of 512 consecutive tokens from this string. We train on a batch of these blocks (BWiki - blck). It turns out that this strategy did not work better compared to our exist-ing strategy of simply using the data as is (BWiki - sent). BooksCorpus and Wikipedia performs very well on QNLI and MNLI but less well on other tasks.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_47",
+        "type": "text",
+        "caption": "",
+        "content": "In summary, more data for pretraining improves performance, keeping everything else equal. Also pretraining on corpora that retains paragraph structure performs better than individual sentences.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_48",
+        "type": "text",
+        "caption": "",
+        "content": "# 7Conclusion\n\nWe presented a pretraining architecture based on a bi-directional transformer model that predicts every token in the training data. The model is trained with a cloze-style objective and predicts the center word given all left and right context. Results on the GLUE benchmark show large gains over Radford et al. (2O18) for each task, while experiments with model stacking set new state of the art performance levels for parsing and named entity recognition. We also did extensive experimental analysis to better understand these results, showing that (1) having multiple sentences in each training example is crucial for many tasks; (2) pre-training continues to improve performance up to 18B tokens and would likely continue to improve with more data; and finally (3） our novel cloze-driven training regime is more effective than predicting left and right tokens separately.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_49",
+        "type": "text",
+        "caption": "",
+        "content": "In future work, we will investigate variations of our architecture. In particular, we had initial success sharing the parameters of the two towers which allows training much deeper models without increasing the parameter count.",
+        "modal_path": null
+    },
+    {
+        "id": "chunk_50",
+        "type": "text",
+        "caption": "",
+        "content": "# References\n\nAlexei Baevski and Michael Auli.2018.Adaptive input representations for neural language modeling. arXiv,abs/1809.10853.\nLuisa Bentivogli, Peter Clark, Ido Dagan,and Danilo Giampiccolo.2009. The fifth pascal recognizing textual entailment challenge. In Proc. of TAC.\nOndrej Bojar,Christian Federmann，Mark Fishel, Yvette Graham，Barry Haddow,Matthias Huck, Philipp Koehn，and Christof Monz.2018． Findings of the 2O18 conference on machine translation (WMT18). In Proc. of WMT.\nDaniel M. Cer, Mona T. Diab,Eneko Agirre, Inigo Lopez-Gazpio,and Lucia Specia. 2018. Semeval-2017 task i: Semantic textual similarity - multilingual and cross-lingual focused evaluation. In Proc. of SemEval.\nIdo Dagan,Oren Glickman,and Bernardo Magnini. 2006.The pascal recognizing_textual entailment challenge. Machine learning challenges,evaluating predictive uncertainty， visual object classification, and recognizing textual entailment, pages 177- 190.\nAndrewM. Daiand QuocV. Le. 2015. Semi-supervisedsequencelearning. arXiv, abs/1511.01432.\nJacob Devlin，Ming-Wei Chang，Kenton Lee,and Kristina Toutanova.2018. Bert: Pre-training of deep bidirectional transformers for language understanding. CoRR,abs/1810.04805.\nWilliam B.Dolan and Chris Brockett.20o5.Automatically constructing a corpus of sentential paraphrases. In Proc.of IWP.\nDanilo Giampiccolo, Bernardo Magnini, Ido Dagan, and Bill Dolan.2007.The pascal recognizing textual entailment challenge. Proc.of the ACL-PASCAL workshop on textual entailment and paraphrasing.\nEdouard Grave,Piotr Bojanowski, Prakhar Gupta,Armand Joulin,and Tomas Mikolov. 2018.Learning word vectors for 157 languages. In Proc. of LREC.\nEdouard Grave,Armand Joulin，Moustapha Cissé, David Grangier,and Hervé Jégou.2O17.Efficient softmax approximation for gpus.In Proc. of ICML.\nRoy Bar Haim,Ido Dagan,Bill Dolan,Lisa Ferro, Danilo Giampiccolo, Bernardo Magnini, and Idan Szpektor. 2Oo6. The pascal recognising textual entailment challenge.\nKaiming He, Xiangyu Zhang, Shaoqing Ren,and Jian Sun.2015.Deep Residual Learning for Image Recognition. In Proc. of CVPR.\nHakan Inan,Khashayar Khosravi, and Richard Socher. 2016. Tying word vectors and word classifiers: A loss framework for language modeling.arXiv, abs/1611.01462.\nYoon Kim, Yacine Jernite,David Sontag,and Alexander M Rush.2O16. Character-aware neural language models. In AAAI, pages 2741-2749.\nDiederik P.Kingma and Jimmy Ba. 2015. Adam: A Method for Stochastic Optimization． In Proc.of ICLR.\nNikita Kitaev and Dan Klein. 2O18. Constituency parsing with a self-attentive encoder. In Proc. of ACL.\nIlya Loshchilov and Frank Hutter. 2016.SGDR: stochastic gradient descent with restarts.arXiv, abs/1608.03983.\nBryan McCann, James Bradbury, Caiming Xiong,and Richard Socher. 2O17. Learned in translation: Contextualized word vectors. In Proc. of NIPS.\nOren Melamud， Jacob Goldberger,and Ido Dagan. 2016.context2vec: Learning generic context embedding with bidirectional lstm. In Proc. of CoNLL.\nMyle Ott， Sergey Edunov，Alexei Baevski，Angela Fan,Sam Gross,Nathan Ng,David Grangier, and Michael Auli.2O19.fairseq: A fast,extensible toolkit for sequence modeling. In Proc. of NAACL System Demonstrations.\nMyle Ott， Sergey Edunov，David Grangier，and Michael Auli. 2O18. Scaling neural machine translation. In Proc. of WMT.\nRazvan Pascanu, Tomas Mikolov,and Yoshua Bengio. 2013. On the difficulty of training recurrent neural networks.In Proc.of ICML.\nMatthew E Peters,Mark Neumann, Mohit Iyyer, Matt Gardner, Christopher Clark,Kenton Lee,and Luke Zettlemoyer. 20i8. Deep contextualized word representations. In Proc. of ACL.\nJason Phang,Thibault Fevry,and Samuel R.Bowman. 2018.Sentence encoders on stilts: Supplementary training on intermediate labeled-data tasks. arXiv, abs/1811.01088.\nOfir Press and Lior Wolf. 2017. Using the output embedding to improve language models. In Proc. of EACL.\nAlec Radford, Karthik Narasimhan, Tim Salimans，and Ilya Sutskever. 2018.Improving language understanding by generative pre-training. https://s3-us-west-2.amazonaws. com/openai-assets/research-covers/ language-unsupervised/language_ understanding_paper.pdf.\nPranav Rajpurkar, Jian Zhang，Konstantin Lopyrev, and Percy Liang.2016. Squad: 100, $0 0 0 +$ questions for machine comprehension of text.arXiv, abs/1606.05250.\nRico Sennrich,Barry Haddow,and Alexandra Birch. 2016.Neural machine translation of rare words with subword units. In Proc. of ACL.\nRichard Socher，Alex Perelygin，Jean Wu,Jason Chuang, Christopher D.Manning,Andrew $\\mathrm { N g }$ and Christopher Potts.2013.Recursive deep models for semantic compositionality over a sentiment treebank. In Proc. of EMNLP.\nIlya Sutskever, James Martens,George E.Dahl,and Geoffrey E.Hinton. 2013. On the importance of initialization and momentum in deep learning. In Proc. of ICML.\nAshish Vaswani,Noam Shazeer,Niki Parmar,Jakob Uszkoreit, Llion Jones,Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin.2017.Attention Is All You Need. In Proc. of NIPS.\nAlex Wang,Amanpreet Singh,Julian Michael,Felix Hill,Omer Levy,and Samuel R.Bowman.2018. GLUE:A multi-task benchmark and analysis platform for natural language understanding.arXiv, abs/1804.07461.\nAlex Warstadt,Amanpreet Singh，and Sam Bowman. 2018.Corpus of linguistic acceptability. https://nyu-mll.github.io/CoLA.\nAdina Williams,Nikita Nangia,and Samuel R Bowman. 2018.A broad-coverage challenge corpus for sentence understanding through inference. In Proc. of NAACL.\nKelly W. Zhang and Samuel R. Bowman. 2O18. Lan-guage modeling teaches you more syntax than translation does: Lessons learned through auxiliary task analysis.arXiv,abs/1809.10040.\nYukun Zhu,Ryan Kiros,Richard S. Zemel, Ruslan Salakhutdinov, Raquel Urtasun,Antonio Torralba, and Sanja Fidler. 2O15.Aligning books and movies: Towards story-like visual explanations by watching movies and reading books.arXiv,abs/1506.06724.",
+        "modal_path": null
+    }
+]
